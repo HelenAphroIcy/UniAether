@@ -137,6 +137,10 @@ vec4 finish(vec3 c, vec2 pix, float a){
   if (uStain > .001) s *= stainAt(pix);
   if (uAlpha > .5) { float ga = clamp(max(glint.r, max(glint.g, glint.b)), 0., 1.); return vec4(min(s, vec3(1.)) * a + glint * (1. - a), clamp(a + ga * (1. - a), 0., 1.)); }
   return vec4(s, 1.); }
+float aaLine(float f, float wid, float fw) {   // 一道细棱：f=0 处最亮，到 wid 淡完。fw：一个像素占一道的多少。线边按一个像素抹平；比一个像素还细时变宽、变淡，平均亮度不变
+  float a = max(fw, 1e-4), w = max(wid, a), v = (1. - smoothstep(0., w, f)) * smoothstep(-a * .5, a * .5, f) + 1. - smoothstep(-a * .5, a * .5, 1. - f);
+  return min(v, 1.) * wid / w;
+}
 void main(){
   vec2 pix = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / uQ;
   vec2 wv = (vec2(vn(pix / 52.), vn(pix / 52. + vec2(31., 7.))) - .5) * 2.4;            // 棱线轻轻晃一点，像手画的
@@ -236,22 +240,25 @@ void main(){
     day = mix(day, vec3(.72) + .28 * cos(6.2832 * (cv * 1.6 + float(k) * .13 + vec3(0., .33, .67))), .07 * uSet);                              // 珠光的薄膜色：看的角度变，粉、青、紫跟着换                    // 这个面映着哪一块环境：越斜着看映得越多；转到正对主光的角度，整面亮一下
     float chm = step(1.5, uEtchT) * step(.001, uEtch) * step(.7, abs(nl.y)) * (1. - step(.97, abs(nl.y)));   // 溶蚀海蓝宝顶上那一圈斜面：不要一整条白，少映一点窗，透出里面的湖水绿，只留一线亮
     day = mix(day, e, F * (1. - .5 * chm) * (1. - .32 * max(step(1.5, uEtchT) * step(.001, uEtch), uGem))); { vec3 pw3 = uT[k] + uR[k] * p - vec3(0., 2.02, 0.), rw = normalize(r + pw3 * .2); float win = max(window(rw, WA), window(rw, WB) * .75); day = mix(day, mix(vec3(1.), vec3(.93, 1., .99), chm), max(smoothstep(.9, .97, dot(rw, uL)) * .7, win * .9 * (1. - .6 * uK[k]) * (1. - .68 * chm)) * wgl * uSet); } uvc = mix(uvc, uUVb * (.5 + .5 * e.b), F * .16); }
+  vec3 nAA = normalize(nl); float dnF = dot(nAA, Dl); dnF = dnF < 0. ? min(dnF, -.03) : max(dnF, .03);   // 屏幕上挪一个像素，落在这个面上挪多远：细纹密到一个像素放不下时就淡成匀的一层，不然一转就闪
+  vec3 pxF = (AX[k] - Dl * (dot(nAA, AX[k]) / dnF)) / uQ, pyF = (AY[k] - Dl * (dot(nAA, AY[k]) / dnF)) / uQ; float fpF = max(length(vec2(dot(pxF, t1), dot(pxF, t2))), length(vec2(dot(pyF, t1), dot(pyF, t2))));
   { vec2 uvf = vec2(dot(p, t1), dot(p, t2)) / s; float isC = step(.9, max(abs(nl.x), max(abs(nl.y), abs(nl.z)))), hA = fhash(nl, float(k) + 5.), hB = fract(hA * 9.7 + .2); vec2 q1 = uvf - (vec2(hA, hB) - .5) * .7, q2 = uvf - (vec2(fract(hA * 3.3), fract(hB * 5.1)) - .5) * 1.1;
     float dc = min(max(abs(q1.x) * 1.25, abs(q1.y)), max(abs(q2.x), abs(q2.y) * 1.4) + .11), dt3 = min(max(q1.y, max(-.5 * q1.y + .866 * q1.x, -.5 * q1.y - .866 * q1.x)), max(-q2.y, max(.5 * q2.y + .866 * q2.x, .5 * q2.y - .866 * q2.x)) + .09);
-    float st = mix(dt3, dc, isC) * uStep + (vn(fq / 40.) - .5) * .35, fs = fract(st), tl = (1. - smoothstep(0., .07, fs)) * uTerr * uSet * (1. - uK[k]) * smoothstep(1.5, 5., dE) * (.45 + .55 * vn(fq / 17. + 5.));
+    float st = mix(dt3, dc, isC) * uStep + (vn(fq / 40.) - .5) * .35, fs = fract(st), fwT = uStep * 1.3 * fpF / s, aT = 1. - smoothstep(.18, .32, fwT), tl = aaLine(fs, .07, fwT) * aT * uTerr * uSet * (1. - uK[k]) * smoothstep(1.5, 5., dE) * (.45 + .55 * vn(fq / 17. + 5.));
     tl *= 1. - frA; day = mix(day, vec3(1.), tl * (.14 + .5 * smoothstep(.2, .8, b)));
     if (uStri > .001 && uK[k] < .5) {
       // 生长条纹：柱面上顺着长轴的一道道细棱（坦桑石、碧玺、黄玉）；石英的是横的。每一道棱接光就亮，背光就暗一线
       float side = 1. - smoothstep(.5, .8, abs(nl.y)); vec3 tc = normalize(cross(nl, vec3(0., 1., 0.)) + vec3(1e-5));
       float uu = uStriD < .5 ? dot(p, tc) : p.y, vv = uStriD < .5 ? p.y : dot(p, tc);
       float w = uu / s * 30. + (vn(vec2(uu / s * 4.1 + float(k) * 3.1, 1.7)) - .5) * 1.1 + (vn(vec2(uu / s * 9., vv / s * .35)) - .5) * .08;
+      float fwS = (uStriD < .5 ? abs(dot(pxF, tc)) + abs(dot(pyF, tc)) : abs(pxF.y) + abs(pyF.y)) * 30. / s, aS = 1. - smoothstep(.3, .55, fwS);   // 一道不到两三个像素就淡掉，换成一层匀的微光
       float id = floor(w), f1 = fract(w), hz = fract(sin(id * 12.9898 + float(k) * 4.1 + float(i) * 1.7) * 43758.5);
       float fade = smoothstep(.1, .45, vn(vec2(id * .37, vv / s * .9 + hz * 9.)));
-      float rid = (1. - smoothstep(0., .1 + .22 * hz, f1)) * step(.3, hz) * fade, gro = smoothstep(.55, .5, abs(f1 - .55)) * step(.3, hz) * fade * .5;
-      float lit2 = smoothstep(.2, .8, b), kS = side * uStri * uSet * smoothstep(1.5, 4., dE);
+      float rid = aaLine(f1, .1 + .22 * hz, fwS) * step(.3, hz) * fade, gro = smoothstep(.55, .5, abs(f1 - .55)) * step(.3, hz) * fade * .5;
+      float lit2 = smoothstep(.2, .8, b), kS0 = side * uStri * uSet * smoothstep(1.5, 4., dE), kS = kS0 * aS;
       day = mix(day, vec3(1., .99, 1.), rid * kS * (.14 + .62 * lit2));
-      day *= 1. - gro * kS * mix(.16, .06, lit2);
-    } day *= 1. - .05 * (1. - frA) * uTerr * uSet * (1. - uK[k]) * (mod(floor(st), 2.) - .5); uvc = mix(uvc, uUVc, tl * .1); }
+      day *= 1. - gro * kS * mix(.16, .06, lit2); day *= 1. - kS0 * (1. - aS) * .2 * mix(.16, .06, lit2); day = mix(day, vec3(1., .99, 1.), kS0 * (1. - aS) * .03 * (.14 + .62 * lit2));
+    } day *= 1. - .05 * (1. - frA) * uTerr * aT * uSet * (1. - uK[k]) * (mod(floor(st), 2.) - .5); uvc = mix(uvc, uUVc, tl * .1); }
   if (frA > .5) {   // 断面。断口：从敲击点往外一圈圈贝壳状的弧，每一圈映出来的环境都换一点；解理面：平而亮，只有几道直的细台阶
     vec3 n0 = nl / sqrt(1. + frN); float kE = uSet * smoothstep(1.5, 4., dE); vec2 rq0 = vec2(dot(p, t1), dot(p, t2)) * U;
     if (frF > .5) {
@@ -276,9 +283,9 @@ void main(){
     if (okF > .5 && dE > 2.) {
       vec3 v3 = uEtchT < .5 ? vec3(-sign(nl.x), 0., 0.) : (uEtchT > 1.5 && basal > .5 ? vec3(1., 0., 0.) : vec3(0., 1., 0.)); v3 -= n0 * dot(v3, n0);   // 尖朝哪儿：钻石朝着面的一条棱（和八面体面本身的三角反着），锂辉石、绿柱石顺着 c 轴
       vec2 up2 = normalize(vec2(dot(v3, t1), dot(v3, t2)) + 1e-5), rt2 = vec2(up2.y, -up2.x), rq0 = vec2(dot(p, t1), dot(p, t2)) * U, lp = vec2(dot(rq0, rt2), dot(rq0, up2));
-      float chE = step(1.5, uEtchT) * basal * (1. - step(.97, abs(n0.y))), T2 = step(1.5, uEtchT), el = uEtchT < .5 ? 1. : (uEtchT < 1.5 ? 2.6 : mix(2.8, 1., basal)), elS = T2 > .5 ? mix(3.2, 1., basal) : 1., kE2 = uEtch * uSet * smoothstep(2., 6., dE), bF = lightOn(nw), best = 0., bestAll = -1e3, stH = 2., flr = 0.; vec2 bN = vec2(0.); vec3 hueS2 = day / max(.001, max(day.r, max(day.g, day.b)));
+      float chE = step(1.5, uEtchT) * basal * (1. - step(.97, abs(n0.y))), T2 = step(1.5, uEtchT), el = uEtchT < .5 ? 1. : (uEtchT < 1.5 ? 2.6 : mix(2.8, 1., basal)), elS = T2 > .5 ? mix(3.2, 1., basal) : 1., kE2 = uEtch * uSet * smoothstep(2., 6., dE), bF = lightOn(nw), best = 0., bestAll = -1e3, stH = 2., flr = 0., bestW = 0., wB = 1., fpE = fpF * U; vec2 bN = vec2(0.); vec3 hueS2 = day / max(.001, max(day.r, max(day.g, day.b)));
       for (int L3 = 0; L3 < 3; L3++) {
-        float cs = (L3 == 0 ? 44. : (L3 == 1 ? 18. : 7.5)) * mix(1., mix(.62, .9, basal), T2) * mix(1., .6, chE); vec2 csv = vec2(cs, cs * el), cb = floor(lp / csv);   // 三层大小：大的、中的、碎的；格子顺着晶体的方向排，所以会排成行
+        float cs = (L3 == 0 ? 44. : (L3 == 1 ? 18. : 7.5)) * mix(1., mix(.62, .9, basal), T2) * mix(1., .6, chE); vec2 csv = vec2(cs, cs * el), cb = floor(lp / csv); float wL = smoothstep(2.2, 5.5, cs / fpE); if (wL < .01) continue;   // 这一层小到屏幕上放不下：淡掉   // 三层大小：大的、中的、碎的；格子顺着晶体的方向排，所以会排成行
         for (int yy = -1; yy <= 1; yy++) for (int xx = -1; xx <= 1; xx++) {
           vec2 cc = cb + vec2(float(xx), float(yy)), hb = cc + vec2(float(L3) * 13.7 + float(k) * 5.1, float(i) * 2.3), ctr = (cc + .5 + (vec2(hash(hb + 1.3), hash(hb + 5.9)) - .5) * .7) * csv;
           float zone = smoothstep(mix(.36, .38, T2), mix(.6, .66, T2), vn(ctr / mix(115., 150., T2) + vec2(float(k) * 3.3, float(i) * 1.9)));            // 蚀得厉害的一片和干净的一片：有疏有密，中间留干净的面
@@ -289,17 +296,17 @@ void main(){
           else { if (uEtchT < .5) { N1 = vec2(.866, .5); N2 = vec2(-.866, .5); C0e = r * .5; C12 = r * .5; }
             else { float w = r * .42, hh = r * 2.5; N1 = normalize(vec2(hh, w)); N2 = vec2(-N1.x, N1.y); C0e = hh / 3.; C12 = dot(N1, vec2(w, -hh / 3.)); }
             float d0 = C0e + lq.y, d1 = C12 - dot(lq, N1), d2 = C12 - dot(lq, N2); dm = min(d0, min(d1, d2)); bw = d0 <= min(d1, d2) ? vec2(0., -1.) : (d1 <= d2 ? N1 : N2); }
-          bestAll = max(bestAll, dm);
+          bestAll = max(bestAll, dm - (1. - wL) * 5.);
           if (dm <= 0.) continue;
           float cap = step(.45, hash(hb + 8.1)) * r * (.16 + .2 * hash(hb + 4.4)), dep = cap > 0. ? min(dm, cap) : dm;   // 一半平底一半尖底
-          if (dep > best) { best = dep; bN = bw; flr = cap > 0. ? step(cap, dm) : 0.; stH = 1.5 + 1.7 * hash(hb + 6.6); } } }
+          if (dep * wL > bestW) { bestW = dep * wL; wB = wL; best = dep; bN = bw; flr = cap > 0. ? step(cap, dm) : 0.; stH = 1.5 + 1.7 * hash(hb + 6.6); } } }
       if (bestAll > -1.) {
-        float inA = smoothstep(0., .6, best); vec2 nw2 = bN.x * rt2 + bN.y * up2; vec3 wW = uR[k] * normalize(mix(n0 - (t1 * nw2.x + t2 * nw2.y) * .75, n0, flr)), rw4 = reflect(d, wW);
+        float inA = smoothstep(0., max(.6, fpE), best) * wB, aTL = smoothstep(1.8, 4.2, stH / fpE); vec2 nw2 = bN.x * rt2 + bN.y * up2; vec3 wW = uR[k] * normalize(mix(n0 - (t1 * nw2.x + t2 * nw2.y) * .75, n0, flr)), rw4 = reflect(d, wW);
         float lit4 = lightOn(wW) - bF, tc = fract(best / stH), keepT = step(.3, hash(vec2(floor(best / stH), float(i) + 1.7)));
-        day *= 1. + lit4 * (.55 + .2 * (tc - .5)) * inA * kE2;                                                            // 坑壁：朝光的亮、背光的暗；一级级台阶带一点锯齿明暗
+        day *= 1. + lit4 * (.55 + .2 * (tc - .5) * aTL) * inA * kE2;                                                            // 坑壁：朝光的亮、背光的暗；一级级台阶带一点锯齿明暗
         float fl4 = (pow(max(0., dot(rw4, uL)), 34.) + max(window(rw4, WA), window(rw4, WB) * .7) * .7) * inA * (1. - flr * .6);
         day = mix(day, mix(vec3(1., .995, .99), hueS2, .3), clamp(fl4, 0., 1.) * .88 * kE2);                                // 转到那个角度，整片的同一面墙一起闪
-        float soft = mix(1., .42, T2), tl4 = (1. - smoothstep(0., mix(.9, 1.8, T2), tc * stH)) * step(.8, best) * keepT * (1. - flr), rim = 1. - smoothstep(0., mix(.8, 2.2, T2), abs(bestAll));
+        float soft = mix(1., .42, T2), tl4 = mix(.4 * mix(.9, 1.8, T2) / stH, (1. - smoothstep(0., mix(.9, 1.8, T2), tc * stH)) * keepT, aTL) * step(.8, best) * (1. - flr) * wB, rimW = max(mix(.8, 2.2, T2), fpE), rim = (1. - smoothstep(0., rimW, abs(bestAll))) * mix(.8, 2.2, T2) / rimW;
         day = mix(day, lit4 > 0. ? mix(vec3(1., .99, .98), hueS2, .35 * T2) : DEEP, tl4 * kE2 * (lit4 > 0. ? .5 : .22) * soft);                           // 一层层台阶的细线，大三角里套小三角（绿柱石的柔一些、带一点自己的颜色）
         day = mix(day, lit4 > 0. ? mix(vec3(1., .99, .98), hueS2, .35 * T2) : DEEP, rim * kE2 * (lit4 > 0. ? .5 : .28) * soft); } } }
   // 结构线：颜色跟着受光走。背光是靛，中间是紫，受光的棱带着会变的青和玫瑰色
@@ -356,7 +363,7 @@ void main(){
         float sp = pow(max(0., dot(rm, uL)), 24.) * 1.3 + max(window(rm, WA), window(rm, WB) * .75) * .95 + pow(max(0., dot(rm, uLF)), 20.) * .45 + smoothstep(.62, .92, rm.y) * .36;   // 灯、窗最亮；朝着亮的天的那几片也微微一闪
         float I = clamp(sp * (.8 + .2 * sin(uTime * (1.1 + h3.x) + h * 60.)), 0., 1.3) * obl * (L2 == 0 ? 1. : .5), sz = L2 == 0 ? .45 + .75 * h2.x * h2.x : .38;
         if (I < .03) continue;
-        float sg = L2 == 0 ? .46 + .42 * sz : .4, core = exp(-r2 / (2. * sg * sg)), halo = exp(-r2 / (9. * sg * sg)) * (L2 == 0 ? .6 : .15);   // 细碎屑几乎没有外圈，就是一个利落的小色点                     // 芯不到一个像素；外面一圈很淡
+        float sg0 = L2 == 0 ? .46 + .42 * sz : .4, sg = max(sg0, .62 / uQ), core = exp(-r2 / (2. * sg * sg)) * sg0 / sg, halo = exp(-r2 / (9. * sg * sg)) * (L2 == 0 ? .6 : .15);   // 细碎屑几乎没有外圈，就是一个利落的小色点                     // 芯不到一个像素；外面一圈很淡
         float cbl = exp(-dot(ds - ld, ds - ld) / (2.6 * sg * sg)), crs = exp(-dot(ds + ld, ds + ld) / (2.6 * sg * sg));      // 一点色散：蓝往一边偏，粉往另一边
         vec3 au = h3.y < .34 ? vec3(.74, .64, .96) : (h3.y < .67 ? vec3(.54, .86, .9) : vec3(.98, .72, .84));
         float star = 0.; if (L2 == 0 && I * sz > .45) { vec2 dr = vec2(.9902 * ds.x - .1395 * ds.y, .1395 * ds.x + .9902 * ds.y); float R = 2.2 + 3.4 * sz * min(1., I), r = sqrt(r2);   // 最亮的几颗带四道细光，和顶点上的小星闪一个样子
