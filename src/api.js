@@ -69,7 +69,7 @@ function create(el, options = {}) {
   const listeners = {}; const emit = (ev, d) => (listeners[ev] || []).forEach(fn => { try { fn(d); } catch (e) { console.error(e); } });
   let state = oreFor(o);
   el.classList.add('uniaether'); if (!el.style.position && getComputedStyle(el).position === 'static') el.style.position = 'relative';
-  const view = mount(el, { ore: state.ore, interactive: o.interactive, autoplay: o.autoplay, sound: o.sound, quality: o.quality, transparent: o.transparent, sway: o.sway, motion: o.motion, canvas: o.canvas, observe: o.observe, yaw: o.yaw, pitch: o.pitch, projection: o.projection, onlost: () => emit('lost') });
+  const view = mount(el, { ore: state.ore, interactive: o.interactive, autoplay: o.autoplay, sound: o.sound, quality: o.quality, transparent: o.transparent, sway: o.sway, motion: o.motion, canvas: o.canvas, observe: o.observe, yaw: o.yaw, pitch: o.pitch, projection: o.projection, tumble: o.tumble, pinch: o.pinch, onlost: () => emit('lost') });
   if (!view) { el.classList.add('uniaether-nogl'); emit('unsupported'); return null; }
   const cv = view.canvas; if (!o.canvas) Object.assign(cv.style, { display: 'block', width: '100%', height: 'auto', aspectRatio: '880 / 1040' });
   const apply = () => { view.setLook(lookFor(o, state.ore)); view.uvT = o.light === 'uv' && state.uv ? 1 : 0; if (o.autoplay === false) view.uv = view.uvT; };
@@ -86,6 +86,8 @@ function create(el, options = {}) {
       apply(); emit('change', { ...o }); return api; },
     turn(yaw = 0, pitch = 0) { view.yaw = yaw; view.pitch = pitch; view.vy = view.vp = 0; view.redraw(); return api; },
     spin(speed = .02) { view.vy = speed; view.redraw(); return api; },
+    zoom(z = 1) { view.zoom = Math.max(1, Math.min(2.4, +z || 1)); view.redraw(); return api; },   // 拉近到几倍（1 到 2.4；1 是原样）。create 时 pinch: true，两根手指就能拉
+    gravity(v) { view.gravity = v && v.length === 3 ? [+v[0] || 0, +v[1] || 0, +v[2] || 0] : null; view.redraw(); return api; },   // 水胆：告诉它哪边是「下」（场景坐标，默认 [0, -1, 0]）；气泡自己往高处走。接手机的重力感应、卡页镜头时用
     pose(p) { view.pose(p); return api; },
     grow() { view.regrow(); return api; },
     render(t) { view.renderFrame(t); return api; },

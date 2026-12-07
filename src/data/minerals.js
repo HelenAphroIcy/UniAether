@@ -10,6 +10,7 @@ const MINERALS = {
         () => { const R = tilt(.4, .3, -.12); return [{ R, t: C0, s: 1.1, form: CUBE_T }, { R: mul(R, rotY(.35)), t: add(C0, [.3, .82, -.22]), s: .7, form: CUBE_T }]; },
       ],
       twin: [() => { const R = tilt(-.5, .25, .1); return [{ R, t: C0, s: 1.05, form: CUBE_F }, { R: mul(R, TWIN60), t: C0, s: .9, form: CUBE_F }, { R: tilt(.4, -.2, .3), t: add(C0, [1.0, -.65, .45]), s: .42, form: CUBE_F }]; }],
+      octH3: [() => { const R = tilt(.35, .66, .28); return [{ R, t: add(C0, [0, -.3, 0]), s: 1.21, form: OCT_S }, { R: tilt(-.5, .7, .4), t: add(C0, [-.88, -1.22, .42]), s: .41, form: OCT_S }, { R: tilt(1.1, -.3, -.5), t: add(C0, [.85, -1.32, .32]), s: .29, form: OCT_S }]; }],
       oct: [() => { const R = tilt(-.3, .2, .2); return [{ R, t: C0, s: 1.35, form: OCT_P }, { R: tilt(.7, -.4, .5), t: add(C0, [.98, -.6, .38]), s: .46, form: OCT_P }, { R: tilt(-1, .5, -.3), t: add(C0, [-.95, -.7, .3]), s: .4, form: OCT_P }, { R: tilt(.2, .9, .1), t: add(C0, [.2, -.9, -.75]), s: .33, form: OCT_P }]; }],
     },
     colors: [
@@ -23,13 +24,14 @@ const MINERALS = {
       { id: 'honey', zh: '蜜黄', en: 'Honey yellow', hex: '#f4d266', depth: .4, rarity: 'uncommon', cause: { zh: '黄色来自氧取代氟形成的色心', en: 'Yellow: oxygen replacing fluorine' } },
       { id: 'amber', zh: '琥珀 · 紫心', en: 'Amber, violet phantom', hex: '#e09a32', hex2: '#8b3a9c', zone: 'core', rarity: 'rare', where: { zh: '纳米比亚 · 奥科鲁苏矿', en: 'Okorusu Mine, Namibia' }, cause: { zh: '琥珀色的立方体里包着一颗紫色的幻影', en: 'Amber cubes around a raspberry-violet phantom' } },
       { id: 'pink', zh: '粉红', en: 'Pink', hex: '#f0a0b2', habit: 'oct', rarity: 'rare', optics: { frost: .12, var: .4 }, where: { zh: '内蒙古赤峰 · 黄岗矿', en: 'Huanggang mines, Inner Mongolia' }, cause: { zh: '粉色来自钇和氧的色心；粉的萤石是最少见的颜色之一', en: 'Pink: the YO₂ colour centre; one of the rarest colours' } },
+      { id: 'pinkoct', zh: '粉色八面体', en: 'Pink octahedra', hex: '#f7c6cf', glow: '#ffd8cc', glowK: .4, vivid: .9, depth: 1.15, habit: 'octH3', rarity: 'rare', optics: { skin: 0, clear: .97, frost: .03, terr: .5, terrW: .15, step: 7, vox: 2, voxR: .66, voxN: 3, voxG: .08, voxF: 2, voxW: .12, voxC: 1, voxL: .5, hiF: .5, var: .2, prjK: .6, stri: .3, starK: 6, shaft: 1.2, shaftN: 6, shaftW: .2, shaftD: 0, shaftT: 1 } },   // 粉萤石卡（N° 03）定稿的颜色（Helen 2026-12-06「平衡甲」），卡页用
       { id: 'inky', zh: '墨紫', en: 'Inky violet', hex: '#3a2a58', depth: 1.25, rarity: 'mythic', cause: { zh: '紫到发黑；黑色的萤石最少见', en: 'Violet so deep it reads black; black fluorite is among the rarest' } },
       { id: 'colorless', zh: '无色', en: 'Colourless', hex: '#f5f7fb', rarity: 'mythic', optics: { clear: .99, frost: .02, var: .2 }, cause: { zh: '纯的氟化钙本来就是无色的，有杂质才有颜色，所以无色最少见', en: 'Pure CaF₂ is colourless; colour comes from impurities, so clear stones are rare' } },
     ],
   },
   spinel: {
     zh: '尖晶石', en: 'Spinel', formula: 'MgAl₂O₄', sys: { zh: '等轴晶系', en: 'Cubic' }, mohs: 8,
-    optics: { ior: 1.718, inner: 0.75, frost: .03, soft: .03, var: .12, clear: .97, terr: .32, step: 7, cleave: 0, lus: 1.45, disp: 2.6 },
+    optics: { skin: 0.15, ada: .2, ior: 1.718, inner: 0.75, frost: .03, soft: .03, var: .12, clear: .97, terr: .32, step: 7, cleave: 0, lus: 1.45, disp: 2.6 },
     clusters: {
       main: [
         () => { const R = tilt(-.55, .42, .18); return [{ R, t: C0, s: 1.45, form: OCT_B }, { R: tilt(.9, -.3, .5), t: add(C0, [.78, -.55, .38]), s: .46, form: OCT_S }]; },
@@ -55,7 +57,7 @@ const MINERALS = {
   garnet: {
     zh: '石榴石', en: 'Garnet', formula: 'X₃Y₂(SiO₄)₃', sys: { zh: '等轴晶系', en: 'Cubic' }, mohs: '6.5–7.5',
     fact: { zh: '几乎什么颜色都有；翠榴石的色散比钻石还高', en: 'Garnets come in almost every colour; demantoid has more fire than diamond' },
-    optics: { ior: 1.78, inner: 0.75, frost: .04, soft: .03, var: .14, clear: .95, terr: .16, step: 7, cleave: 0, lus: 1.1, disp: 2.2 },
+    optics: { skin: 0.2, ada: .15, ior: 1.78, inner: 0.75, frost: .04, soft: .03, var: .14, clear: .95, terr: .16, step: 7, cleave: 0, lus: 1.1, disp: 2.2 },
     clusters: {
       main: [
         () => [{ R: tilt(.785, .62, 0), t: C0, s: 1.5, form: GAR_D }, { R: tilt(1.1, .75, .3), t: add(C0, [-.9, -.64, .4]), s: .56, form: GAR_D }],
@@ -70,20 +72,20 @@ const MINERALS = {
       { id: 'hessonite', zh: '桂榴石', en: 'Hessonite', hex: '#d88a48', depth: 0.6, rarity: 'common', cause: { zh: '钙铝榴石里金橙到棕的一种', en: 'A golden orange to brown variety of grossular' } },
       { id: 'rhodolite', zh: '玫瑰紫红', en: 'Rhodolite', hex: '#d0508e', vivid: 0.3, depth: 0.55, rarity: 'uncommon', cause: { zh: '介于镁铝榴石和铁铝榴石之间，玫瑰红到紫红', en: 'Between pyrope and almandine: rose red to purple-red' } },
       { id: 'spessartine', zh: '锰铝橙', en: 'Spessartine', hex: '#e8823e', depth: 0.65, rarity: 'uncommon', cause: { zh: '锰铝榴石：橙色来自锰', en: 'Spessartine: manganese gives the orange' } },
-      { id: 'topazolite', zh: '黄榴石', en: 'Topazolite', hex: '#e2c25a', depth: 0.5, rarity: 'uncommon', cause: { zh: '钙铁榴石里黄到黄棕的一种', en: 'A yellow to yellow-brown variety of andradite' } },
-      { id: 'melanite', zh: '黑榴石', en: 'Melanite', hex: '#2a2628', depth: 2, rarity: 'uncommon', optics: { clear: .86 }, cause: { zh: '钙铁榴石里黑色的一种', en: 'A black variety of andradite' } },
+      { id: 'topazolite', zh: '黄榴石', en: 'Topazolite', hex: '#e2c25a', depth: 0.5, optics: { ada: .5 }, rarity: 'uncommon', cause: { zh: '钙铁榴石里黄到黄棕的一种', en: 'A yellow to yellow-brown variety of andradite' } },
+      { id: 'melanite', zh: '黑榴石', en: 'Melanite', hex: '#2a2628', depth: 2, rarity: 'uncommon', optics: { ada: .5, clear: .86 }, cause: { zh: '钙铁榴石里黑色的一种', en: 'A black variety of andradite' } },
       { id: 'mandarin', zh: '芬达橙', en: 'Mandarin', hex: '#f6923a', vivid: 0.55, depth: 0.6, rarity: 'rare', where: { zh: '纳米比亚、尼日利亚', en: 'Namibia, Nigeria' }, cause: { zh: '锰铝榴石里最鲜亮的橙，常叫「芬达」', en: 'The most vivid orange spessartine, often called “Fanta”' } },
       { id: 'tsavorite', zh: '沙弗莱', en: 'Tsavorite', hex: '#2e9a58', vivid: 0.55, depth: 0.7, rarity: 'rare', where: { zh: '肯尼亚、坦桑尼亚', en: 'Kenya, Tanzania' }, cause: { zh: '钙铝榴石里翠绿的一种，颜色来自钒和铬', en: 'An emerald-green grossular, coloured by vanadium and chromium' } },
       { id: 'uvarovite', zh: '钙铬榴石', en: 'Uvarovite', hex: '#1f8a48', depth: 1.4, habit: 'druse', rarity: 'rare', cause: { zh: '只有绿色的一种石榴石，晶体小，常一粒粒长成一片', en: 'The garnet that only comes in green; small crystals, often in a glittering crust' } },
       { id: 'mali', zh: '马里黄绿', en: 'Mali garnet', hex: '#cdd46a', depth: 0.55, rarity: 'rare', where: { zh: '马里，1990 年代发现', en: 'Mali, found in the 1990s' }, cause: { zh: '钙铝和钙铁榴石之间，黄到黄绿，火彩比一般的钙铝榴石好', en: 'Between grossular and andradite: yellow to yellow-green, with more fire than plain grossular' } },
-      { id: 'demantoid', zh: '翠榴石', en: 'Demantoid', hex: '#4cbc3c', vivid: 0.6, depth: 0.75, rarity: 'mythic', optics: { ior: 1.885, disp: 4.4, lus: 1.9 }, where: { zh: '俄罗斯乌拉尔；纳米比亚也有', en: 'Ural Mountains, Russia; also Namibia' }, cause: { zh: '钙铁榴石里绿的一种，色散 0.057，比钻石的 0.044 还高；乌拉尔的里面常有一束像马尾一样散开的纤维', en: 'Green andradite with dispersion 0.057, above diamond’s 0.044; Ural stones often hold a fan of fibres like a horse’s tail' } },
+      { id: 'demantoid', zh: '翠榴石', en: 'Demantoid', hex: '#4cbc3c', vivid: 0.6, depth: 0.75, rarity: 'mythic', optics: { ada: .6, ior: 1.885, disp: 4.4, lus: 1.9 }, where: { zh: '俄罗斯乌拉尔；纳米比亚也有', en: 'Ural Mountains, Russia; also Namibia' }, cause: { zh: '钙铁榴石里绿的一种，色散 0.057，比钻石的 0.044 还高；乌拉尔的里面常有一束像马尾一样散开的纤维', en: 'Green andradite with dispersion 0.057, above diamond’s 0.044; Ural stones often hold a fan of fibres like a horse’s tail' } },
       { id: 'colorchange', zh: '变色蓝榴石', en: 'Colour-change', hex: '#5f86a6', depth: 0.7, inc: { hex: '#94508c', note: { zh: '白炽灯下变成紫红', en: 'Turns purplish red under incandescent light' } }, rarity: 'mythic', where: { zh: '马达加斯加贝基利，1990 年代末发现', en: 'Bekily, Madagascar, found in the late 1990s' }, cause: { zh: '镁铝和锰铝榴石之间，日光下偏蓝，灯光下变紫红；最少见的石榴石', en: 'Pyrope–spessartine that looks bluish in daylight and purplish red in lamplight; the rarest garnet' } },
     ],
   },
   diamond: {
     zh: '金刚石', en: 'Diamond', formula: 'C', sys: { zh: '等轴晶系', en: 'Cubic' }, mohs: 10,
     fact: { zh: '大约三成的钻石在长波紫外灯下发光，多数是蓝光', en: 'About a third of diamonds glow under long-wave UV, mostly blue' },
-    optics: { ior: 2.417, inner: 0.8, etch: .8, etchT: 0, frost: .02, soft: .03, var: .1, clear: .99, terr: .22, step: 6, cleave: 0, lus: 2.4, disp: 3.8 },
+    optics: { ada: 1, ior: 2.417, inner: 0.8, etch: .8, etchT: 0, frost: .02, soft: .03, var: .1, clear: .99, terr: .22, step: 6, cleave: 0, lus: 2.4, disp: 3.8 },
     clusters: {
       main: [
         () => [{ R: tilt(-.45, .4, .15), t: C0, s: 1.5, form: DIA_O }, { R: tilt(.9, -.3, .6), t: add(C0, [.84, -.6, .38]), s: .5, form: DIA_O }],
@@ -109,12 +111,19 @@ const MINERALS = {
   tourmaline: {
     zh: '碧玺', en: 'Tourmaline', formula: 'Na(Li,Al)₃Al₆(BO₃)₃Si₆O₁₈(OH)₄', sys: { zh: '三方晶系', en: 'Trigonal' }, mohs: '7–7.5', axial: .45, axR: [-1.3, 1.75, 0],   // 碧玺沿长轴常常一段一段换颜色：单色的也让两头带一点变化
     fact: { zh: '一根晶体上常常一段一段换颜色', en: 'One crystal often changes colour section by section' },
-    optics: { ior: 1.63, inner: 0.75, frost: .05, soft: .03, var: .22, clear: .94, terr: .14, step: 9, cleave: 0, lus: 1.25, disp: 2.2, stri: .7, conch: .5 },
+    optics: { skin: 0, ior: 1.63, inner: 0.75, frost: .05, soft: .03, var: .22, clear: .94, terr: .14, step: 9, cleave: 0, lus: 1.25, disp: 2.2, stri: 1, striB: .6, oD: .35, conch: .5 },   // 碧玺：柱面上满是顺长轴的细纹和浅槽；顺着 c 轴看颜色深得多（二色性）
     clusters: {
       main: [
+        () => [{ R: tilt(.35, .1, .42), t: add(C0, [.16, .04, 0]), s: 1.0, form: TOUR(1.55, .3) }, { R: tilt(-.6, .16, -.6), t: add(C0, [-.86, -.52, .4]), s: .62, form: TOUR(1.35, .3) }],   // 细长一些，别太敦实
+        () => [{ R: tilt(-.25, .08, -.34), t: add(C0, [-.1, .04, 0]), s: .98, form: TOUR(1.6, .3) }, { R: tilt(.8, .1, .6), t: add(C0, [.8, -.42, .3]), s: .6, form: TOUR(1.4, .3) }, { R: tilt(-1.3, -.15, -.85), t: add(C0, [-.8, -.68, -.25]), s: .46, form: TOUR(1.2, .3) }],
+      ],
+      tall: [() => [{ R: tilt(.4, .05, .1), t: add(C0, [.05, -.05, 0]), s: .98, form: TOUR(1.5, .42) }, { R: tilt(-.9, .12, -.55), t: add(C0, [-.88, -.6, .45]), s: .5, form: TOUR(1.1, .4) }]],
+      classic: [   // 11-24 以前的晶形，定过稿的帕拉伊巴还用它
         () => [{ R: tilt(.35, .1, .5), t: add(C0, [.2, .06, 0]), s: 1.22, form: TOUR(1.3, .38) }, { R: tilt(-.6, .16, -.66), t: add(C0, [-1.02, -.55, .42]), s: .7, form: TOUR(1.1, .4) }],
         () => [{ R: tilt(-.25, .08, -.4), t: add(C0, [-.12, .04, 0]), s: 1.18, form: TOUR(1.4, .38) }, { R: tilt(.8, .1, .64), t: add(C0, [.95, -.42, .3]), s: .72, form: TOUR(1.2, .4) }, { R: tilt(-1.3, -.15, -.9), t: add(C0, [-.95, -.72, -.25]), s: .56, form: TOUR(1.1, .4) }],
       ],
+      trio: [() => [{ R: tilt(.35, .16, .1), t: add(C0, [.12, -.18, 0]), s: 1.06, form: TOUR2(1.48, .31) }, { R: tilt(-.25, .14, -.24), t: add(C0, [-.68, -.7, .33]), s: .7, form: TOUR2(1.4, .31) }, { R: tilt(.95, .16, .4), t: add(C0, [.7, -1.1, .37]), s: .47, form: TOUR2(1.25, .33) }]],   // 一小簇：一根高的，旁边一根矮的、脚下一根小的，都朝上、微微分开；顶微微朝着人   // 一小簇：一根高的，旁边一根矮的、脚下一根小的，都朝上、微微分开
+      flat: [() => [{ R: tilt(.3, .1, .2), t: add(C0, [.12, .05, 0]), s: 1.12, form: TOURF(1.05, .52) }, { R: tilt(-.75, .18, -.72), t: add(C0, [-1.02, -.56, .42]), s: .6, form: TOURF(1.0, .44) }]],
       stub: [() => [{ R: tilt(.4, .2, .42), t: C0, s: 1.42, form: TOUR(.85, .48) }, { R: tilt(-.8, .1, -.7), t: add(C0, [-1.0, -.55, .46]), s: .72, form: TOUR(.75, .46) }]],
     },
     colors: [
@@ -122,18 +131,18 @@ const MINERALS = {
       { id: 'green', zh: '绿', en: 'Green', hex: '#4f9e6e', rarity: 'common', cause: { zh: '绿色多来自铁，有时加上钛', en: 'Green comes mostly from iron, sometimes with titanium' } },
       { id: 'mint', zh: '薄荷绿', en: 'Mint', hex: '#a3dcc0', rarity: 'common', optics: { clear: .97 }, cause: { zh: '很浅的绿，像海沫', en: 'A very pale, seafoam green' } },
       { id: 'schorl', zh: '黑', en: 'Black', hex: '#26252c', depth: 1.4, rarity: 'common', optics: { clear: .9 }, cause: { zh: '黑碧玺富含铁；碧玺里大约九成五都是它', en: 'Black schorl is rich in iron; it makes up about 95% of all tourmaline' } },
-      { id: 'melon', zh: '西瓜碧玺', en: 'Watermelon', hex: '#ef86a8', depth: 1.25, hex2: '#3f9e64', zone: 'melon', axial: 0, rarity: 'uncommon', cause: { zh: '粉红的心，绿色的皮，横着切开像西瓜', en: 'A pink core in a green skin; cut across, it looks like a watermelon' } },
+      { id: 'melon', zh: '西瓜碧玺', en: 'Watermelon', hex: '#f497b6', depth: 1.05, hex2: '#45a86e', zone: 'melon', axial: 0, habit: 'flat', rarity: 'uncommon', cause: { zh: '粉红的心，绿色的皮，横着切开像西瓜', en: 'A pink core in a green skin; cut across, it looks like a watermelon' } },
       { id: 'rubellite', zh: '红', en: 'Red', hex: '#d63d62', vivid: 0.45, rarity: 'uncommon', cause: { zh: '浓的粉红到红，也来自锰', en: 'Deep pink to red, also from manganese' } },
       { id: 'indicolite', zh: '蓝', en: 'Blue', hex: '#3f7fc4', rarity: 'uncommon', cause: { zh: '蓝色来自铁', en: 'Blue comes from iron' } },
       { id: 'teal', zh: '蓝绿', en: 'Teal', hex: '#3f9c9a', rarity: 'uncommon', cause: { zh: '绿色和蓝色的成因混在一起', en: 'The causes of green and blue mixed together' } },
       { id: 'peach', zh: '桃色', en: 'Peach', hex: '#f4b49a', rarity: 'uncommon', cause: { zh: '粉里带一点橙', en: 'Pink with a touch of orange' } },
       { id: 'purple', zh: '紫', en: 'Purple', hex: '#ac80cc', rarity: 'uncommon', cause: { zh: '紫到紫红', en: 'Purple to reddish purple' } },
-      { id: 'bicolor', zh: '双色', en: 'Bicolour', hex: '#7cbc86', hex2: '#ec88aa', bands: ['#5fae7c', '#68b47e', '#7dbd88', '#cfdcc0', '#f2a4bd', '#ee96b2', '#ea86a8'], rarity: 'uncommon', cause: { zh: '一根晶体两头两种颜色：长的时候周围的成分变了，颜色就跟着变', en: 'Two colours along one crystal: the chemistry around it changed as it grew' } },
+      { id: 'bicolor', zh: '双色', en: 'Bicolour', hex: '#7cbc86', hex2: '#ec88aa', bands: ['#58bea0', '#78ccb0', '#a6dfc8', '#edf5de', '#fceae3', '#f092b2', '#ec82a8'], bandW: .07, pure: true, depth: 1.55, habit: 'trio', optics: { disp: .9, striB: 1, oD: .45, termL: 1 }, rarity: 'uncommon', cause: { zh: '一根晶体两头两种颜色：长的时候周围的成分变了，颜色就跟着变', en: 'Two colours along one crystal: the chemistry around it changed as it grew' } },
       { id: 'tricolor', zh: '三色', en: 'Tricolour', hex: '#5aa676', hex2: '#ec88aa', bands: ['#5aa676', '#66ae80', '#dfece4', '#eef2ee', '#f4b6c8', '#ee9cb6', '#ea86a8'], rarity: 'rare', cause: { zh: '三段颜色，中间常隔着一段几乎无色的', en: 'Three colours along one crystal, often with a nearly colourless band between' } },
       { id: 'rainbow', zh: '彩虹', en: 'Rainbow', hex: '#86c47a', hex2: '#f08cb0', depth: 1.45, sw: ['#e8d470', '#5c94d6'], bands: ['#5c94d6', '#56b4c0', '#84c47a', '#e8d470', '#f4ac80', '#f088b0', '#b896e0'], rarity: 'mythic', cause: { zh: '一根晶体上一段一段换颜色，像彩虹', en: 'Colour after colour along one crystal, like a rainbow' } },
       { id: 'canary', zh: '金丝雀黄', en: 'Canary', hex: '#f2da58', depth: .4, habit: 'stub', rarity: 'rare', cause: { zh: '明亮的黄，碧玺里少见', en: 'A bright yellow, uncommon in tourmaline' } },
       { id: 'chrome', zh: '铬绿', en: 'Chrome green', hex: '#2f9a52', vivid: 0.5, habit: 'stub', rarity: 'rare', where: { zh: '坦桑尼亚', en: 'Tanzania' }, cause: { zh: '叫铬碧玺，其实主要是钒上的色，和许多巴西、非洲的祖母绿一样', en: 'Called chrome tourmaline, but coloured mostly by vanadium, like many Brazilian and African emeralds' } },
-      { id: 'paraiba', zh: '帕拉伊巴', en: 'Paraíba', hex: '#2ccad0', vivid: 1, depth: .85, glow: '#8ff3ec', glowK: 1.25, rarity: 'mythic', where: { zh: '巴西帕拉伊巴州；后来尼日利亚、莫桑比克也找到了含铜的', en: 'Paraíba, Brazil; copper-bearing stones later found in Nigeria and Mozambique' }, cause: { zh: '霓虹一样的蓝绿来自铜，铜在别的碧玺里不上色', en: 'The neon blue-green comes from copper, which colours no other tourmaline' } },
+      { id: 'paraiba', zh: '帕拉伊巴', en: 'Paraíba', hex: '#2ccad0', vivid: 1, depth: .85, glow: '#8ff3ec', glowK: 1.25, habit: 'classic', optics: { gem: 0, skin: 0, stri: .7, striB: 0, oD: 0 }, rarity: 'mythic', where: { zh: '巴西帕拉伊巴州；后来尼日利亚、莫桑比克也找到了含铜的', en: 'Paraíba, Brazil; copper-bearing stones later found in Nigeria and Mozambique' }, cause: { zh: '霓虹一样的蓝绿来自铜，铜在别的碧玺里不上色', en: 'The neon blue-green comes from copper, which colours no other tourmaline' } },
       { id: 'achroite', zh: '无色', en: 'Colourless', hex: '#f5f7fb', rarity: 'mythic', cause: { zh: '无色的碧玺很少见', en: 'Colourless tourmaline is rare' } },
     ],
   },
@@ -141,7 +150,7 @@ const MINERALS = {
     zh: '刚玉', en: 'Corundum', formula: 'Al₂O₃', sys: { zh: '三方晶系', en: 'Trigonal' }, mohs: 9,
     fact: { zh: '红宝石和蓝宝石都是刚玉，只是颜色不同', en: 'Ruby and sapphire are both corundum, in different colours' },
     axial: .3, axR: [-1.3, 1.3, 0],
-    optics: { ior: 1.765, inner: 0.75, frost: .03, soft: .03, var: .15, clear: .97, terr: .1, step: 6, cleave: 0, lus: 1.6, disp: 2.3 },
+    optics: { skin: 0.15, ada: .3, ior: 1.765, inner: 0.75, frost: .03, soft: .03, var: .15, clear: .97, terr: .1, step: 6, cleave: 0, lus: 1.6, disp: 2.3 },
     clusters: {
       main: [
         () => [{ R: tilt(.35, .3, .32), t: C0, s: 1.42, form: BARREL(1.3) }],
@@ -170,7 +179,7 @@ const MINERALS = {
   quartz: {
     zh: '石英', en: 'Quartz', formula: 'SiO₂', sys: { zh: '三方晶系', en: 'Trigonal' }, mohs: 7, axial: .25, axR: [-1.05, 1.5, 0],
     fact: { zh: '玫瑰水晶大多是块体，不长晶面；长成透明晶体的晶体玫瑰水晶极少见', en: 'Rose quartz is almost always massive, with no crystal faces; crystalline rose quartz is exceptionally rare' },
-    optics: { ior: 1.544, inner: 0.75, frost: .03, soft: .03, var: .12, clear: .97, terr: .2, step: 9, cleave: 0, lus: 1.1, disp: 1.0, stri: .5, striD: 1, conch: 1 },
+    optics: { skin: 0.1, ior: 1.544, inner: 0.75, frost: .03, soft: .03, var: .12, clear: .97, terr: .2, step: 9, cleave: 0, lus: 1.1, disp: 1.0, stri: .5, striD: 1, conch: 1 },
     clusters: {
       main: [
         () => [{ R: tilt(.4, .22, .3), t: add(C0, [.1, .02, 0]), s: 1.35, form: QTZ(1.15) }, { R: tilt(-.7, .2, -.5), t: add(C0, [-.9, -.6, .4]), s: .66, form: QTZ(1.0, .4) }, { R: tilt(1.2, .3, .7), t: add(C0, [.86, -.66, -.3]), s: .5, form: QTZ(.9, .38) }],
@@ -178,17 +187,25 @@ const MINERALS = {
       ],
       block: [() => [{ R: tilt(.35, .3, .1), t: C0, s: 1.55, form: RQB }], () => [{ R: tilt(-.5, .5, .3), t: C0, s: 1.45, form: RQB }, { R: tilt(.9, .2, -.6), t: add(C0, [.92, -.6, .3]), s: .55, form: RQB }]],
       rosexl: [() => [{ R: tilt(.3, .12, .14), t: add(C0, [.04, .46, .02]), s: .9, form: QTZ(.36, .46) }, { R: tilt(-.9, .5, .62), t: add(C0, [-.4, .08, .24]), s: .74, form: QTZ(.3, .44) }, { R: tilt(1.3, .42, -.7), t: add(C0, [.42, -.04, -.14]), s: .7, form: QTZ(.3, .44) }, { R: tilt(.2, .3, 2.7), t: add(C0, [-.02, -.58, .1]), s: .8, form: QTZ(.34, .46) }, { R: tilt(-.4, .9, -.3), t: add(C0, [.3, .98, -.2]), s: .55, form: QTZ(.32, .42) }]],   // 粉色石英晶簇：一簇短而尖的小晶体，往上下两头长，像一根小柱子
+      enh: [() => { const R = mul(rotX(-.1), mul(rotZ(-.055), rotY(.5236 - .28))), R2 = mul(rotX(-.04), mul(rotZ(-.24), rotY(.5236 - .62)));
+        const cut = (c, n, P) => { n = norm(n); const nl = app(tr(c.R), n); return FR([nl[0], nl[1], nl[2], (n[0] * (P[0] - c.t[0]) + n[1] * (P[1] - c.t[1]) + n[2] * (P[2] - c.t[2])) / c.s]); };   // 一道斜的断口：法线和它经过的一点（都按世界方向给）
+        const col = (R, x, z, s, w, ySh, yB, zx) => { const L = (ySh - yB) / (1.95 * s); return { R, t: [x, (.95 * ySh + yB) / 1.95, z], s, form: QTZ(L, w, false, zx) }; };   // 一根柱子：肩膀（柱面到锥面）在 ySh，断口底在 yB
+        const A = col(R, -.02, -.05, 1.3, .405, 1.16, -1.5, .09), B = col(R, -.6, .3, .6, .41, .72, -1.4, .07), Cc = col(R2, .64, -.12, .5, .42, -.66, -1.5, .06);
+        A.form.push(cut(A, [.72, -.69, .05], [.5, -1.38, .2])); B.form.push(cut(B, [-.93, -.3, .1], [-.9, -.64, .3])); Cc.form.push(cut(Cc, [.8, -.6, 0], [.98, -1.2, -.12]));
+        return [A, B, Cc].map(c => ({ R: c.R, t: add(C0, c.t), s: c.s, form: c.form })); }],   // 水胆水晶：照 ISARO 里代表玩家的那一颗的样子（Helen 12-05：「整体造型尽量接近游戏里面玩家所代表的那颗水胆水晶」）。一根立着的主晶，晶尖完整，一个大的菱面朝前；左前靠着一根矮一截、平行长的小晶体；右后贴着一颗更小的、往外歪一点的（游戏里这里是一截宽的矮柱；三根一样直的并排像火箭，所以换成歪的小晶体）；底下是从母岩上断下来的断口，三根各带一道斜的。整簇往后仰一点、往右歪 3°。水腔竖着，在主晶肩膀下面。她后来说「也不用完全按着 isaro 现在游戏里的，也可以让 isaro 里的之后对齐我们的」，所以以这一颗为准
       small: [() => [{ R: tilt(.3, .25, .2), t: add(C0, [0, .05, 0]), s: 1.0, form: QTZ(1.0, .4) }, { R: tilt(-.8, .3, -.6), t: add(C0, [-.72, -.48, .3]), s: .7, form: QTZ(.95, .4) }, { R: tilt(1.0, .2, .6), t: add(C0, [.7, -.55, -.25]), s: .62, form: QTZ(.9, .38) }, { R: tilt(-.2, .5, .9), t: add(C0, [.15, -.8, .5]), s: .48, form: QTZ(.8, .36) }]],
     },
     colors: [
       { id: 'rock', zh: '白水晶', en: 'Rock crystal', hex: '#f5f7fb', rarity: 'common', cause: { zh: '纯的二氧化硅是无色的；石英是地壳里最常见的矿物之一', en: 'Pure silica is colourless; quartz is one of the most abundant minerals in the crust' } },
+      { id: 'enhydro', zh: '水胆水晶', en: 'Enhydro quartz', hex: '#f5f6f7', glow: '#f7f8fb', glowK: .4, habit: 'enh', rarity: 'rare', acc: { deepL: [.31, .41, .55], midL: [.62, .67, .76], deepC: [.42, .55, .68], back: [.975, .975, .99], rimB: [1.03, 1.03, 1.04], loT: [.98, .99, 1.01], hiT: [1.012, 1.004, .99], hid: [[1, .955, .95], [.93, .985, .965], [.94, .955, 1], [1, .975, .93]], hidA: .12, env: [[.74, .79, .88], [.92, .94, .98], [1, .975, .965], [.94, .98, .97]] }, optics: { enh: 1, prjD: 1, prjH: 1, prjV: 1, prjS: 1, prjT: 1, gemV: 1, gemL: 1, stars: 4, gemX: .35, gemA: 1, gemPh: 1.1, gemB: 1, gemZ: .32, prj: [.85, .86, .9], root: [.62, 1.5, .7], feat: .5, gemG: .9, enhR: .18, enhH: .28, enhC: [-.07, .3, .12], enhB: .145, enhBc: .09, skin: 0, clear: .99, frost: .01, disp: .45, inner: .9, gem: 1, gemC: 1, gemW: 1.05, gemLo: .42, gemD: .06, gemF: .54, gemE: .1, gemP: 2, gemS: .7, gemH: .08, gemHO: .2, terr: .08, termL: .7, lus: 1.5, stri: .5, striB: .14, gemT: .3 }, cause: { zh: '长的时候封进了一腔流体；降温时流体比晶体缩得快，析出一颗气泡，转动时它跟着走', en: 'It sealed a pocket of fluid as it grew; cooling, the fluid shrank faster than the crystal and a bubble formed, which moves as the stone is turned' } },   // 无色的料（Helen 12-05：「偏向是无色的样子」；看了第八稿：「颜色有些沉重，不够清透」）。亮面是干净的、带一点暖的珠白；暗处往一种浅的、干净的冰色里深（acc.deepC），不用灰，不带紫。gemC 那一支管里面一块块背面的深浅：gemW 正对着的那块、gemLo 斜的那几块最深到哪、gemD 往底深多少、gemF 背光的面深多少、gemG 背光面远离光的那一头透亮多少、gemE 面的边上聚多少；gemS 两道玻璃反光；gemH 一点全息的淡彩。纹路分三层：面上的生长纹（gemT 往深色里走多少、gemZ 一段密一段空）、背面的纹隔着石头看过来（gemB）、里面的幻影（gemPh）。立体靠两样补回来（第九稿她说「立体感确实弱了一点」）：gemA 晶体之间互相挡光、gemX 背光面靠棱的一圈深一点。gemV 棱的厚度（里侧一条带、最边上一线白、受光的棱收成珠白；和海蓝宝、碧玺的棱一个画法）。prjD 纸上投影里的细处（每对面落下的一小片光、面交界处的一线细亮、几颗晶体叠着的地方、晶尖那一段往远处淡出去；Helen 12-05：「投影也可以更做细致点」）。root 根部的奶白（从哪到哪、多浓）。水腔和水珠见 shader 里「水胆」一段
+
       { id: 'smoky', zh: '烟晶', en: 'Smoky quartz', hex: '#8a7a6c', depth: .9, rarity: 'common', cause: { zh: '茶色到近黑，来自铝和天然的辐射形成的色心', en: 'Tea-brown to nearly black, from colour centres made by aluminium and natural radiation' } },
       { id: 'amethyst', zh: '紫水晶', en: 'Amethyst', hex: '#9a6cc8', rarity: 'common', cause: { zh: '紫色来自晶格里的铁，再经过天然的辐射', en: 'The violet comes from iron in the lattice, set by natural radiation' } },
       { id: 'rose', zh: '玫瑰水晶', en: 'Rose quartz', hex: '#f7c2ce', vivid: 0.7, depth: 0.55, habit: 'block', rarity: 'uncommon', phantom: 0, glow: '#ffe2ec', glowK: 0.6, optics: { frost: .75, clear: .42, inner: .35, terr: 0, var: .06, lus: .8 }, cause: { zh: '没有晶面的致密块体，柔柔的粉、雾雾的；颜色来自极细的、和蓝线石相近的纤维。有招桃花的美好寓意', en: 'A massive piece with no crystal faces, soft pink and misty; the colour comes from tiny fibres related to dumortierite. Long given the sweet meaning of drawing love' } },
       { id: 'finerose', zh: '冰透玫瑰', en: 'Fine rose quartz', hex: '#f6b0c6', vivid: 0.7, depth: 0.6, habit: 'block', rarity: 'rare', phantom: 0, glow: '#ffd8e6', glowK: 0.5, optics: { frost: .45, clear: .65, inner: .4, terr: 0, var: .06, lus: .9 }, where: { zh: '巴西米纳斯吉拉斯，加利莱亚附近；马达加斯加', en: 'Near Galiléia, Minas Gerais, Brazil; Madagascar' }, cause: { zh: '颜色更浓、更通透的玫瑰水晶，最好的常被留作标本，拍卖价很高', en: 'Deeper, clearer rose quartz; the finest is often kept as specimens and sells high at auction' } },
       { id: 'starrose', zh: '星光玫瑰水晶', en: 'Star rose quartz', hex: '#f6bccb', vivid: 0.6, depth: 0.65, habit: 'block', rarity: 'mythic', phantom: 0, ast: 1, glow: '#ffd8e2', glowK: 0.5, optics: { frost: .65, clear: .5, inner: .35, terr: 0, var: .06, lus: .8 }, where: { zh: '巴西、马达加斯加', en: 'Brazil, Madagascar' }, cause: { zh: '里面的纤维顺着三个方向排开，光一照，浮出一颗六道光的星；转动时星跟着走', en: 'Its fibres lie in three directions, so light raises a six-rayed star that follows as you turn it' } },
-      { id: 'xlrose', zh: '晶体玫瑰水晶', en: 'Crystalline rose quartz', hex: '#f9c8c6', hex2: '#f4b0b0', zone: 'core', vivid: 0.8, depth: .1, habit: 'rosexl', glow: '#ffe6e8', glowK: 1.3, hidC: ['#f8c6c2', '#f8c0cc', '#efc6e0', '#fcdcd4'], hidA: .24, optics: { clear: .99, frost: .01, inner: .9, lus: 1.35, disp: 1.5, gem: .5 }, rarity: 'mythic', where: { zh: '巴西米纳斯吉拉斯，伊利亚矿', en: 'Lavra da Ilha, Minas Gerais, Brazil' }, cause: { zh: '长成透明晶簇的玫瑰水晶，比块状的稀有得多；1970 年巴西发现伊利亚矿以前，一两毫米以上的晶体几乎没人见过', en: 'Rose quartz grown as clear crystal clusters, far rarer than the massive kind; before Lavra da Ilha in Brazil was found in 1970, crystals over a millimetre or two were almost unknown' } },
-      { id: 'pinkq', zh: '粉水晶', en: 'Pink quartz', hex: '#f8d0d4', hex2: '#f2bcc4', zone: 'core', vivid: 0.8, depth: .12, habit: 'small', glow: '#ffe8ec', glowK: 1.1, hidC: ['#f8ccd0', '#f6c8d4', '#f0d0e2', '#fce0dc'], hidA: .2, optics: { clear: .99, frost: .01, inner: .85, lus: 1.25, disp: 1.5, gem: .4 }, rarity: 'rare', where: { zh: '巴西；马达加斯加也出过', en: 'Brazil; also Madagascar' }, cause: { zh: '能长成透明晶体的粉色石英，很少见；颜色来自铝和磷取代硅后经辐射形成的色心，见光会慢慢褪色', en: 'Pink quartz that grows as clear crystals, and is rare; its colour centre comes from aluminium and phosphorus plus radiation, and it fades in light' } },
+      { id: 'xlrose', zh: '晶体玫瑰水晶', en: 'Crystalline rose quartz', hex: '#f9c8c6', hex2: '#f4b0b0', zone: 'core', vivid: 0.8, depth: .1, habit: 'rosexl', glow: '#ffe6e8', glowK: 1.3, hidC: ['#f8c6c2', '#f8c0cc', '#efc6e0', '#fcdcd4'], hidA: .24, optics: { skin: 0, clear: .99, frost: .01, inner: .9, lus: 1.35, disp: 1.5, gem: .5 }, rarity: 'mythic', where: { zh: '巴西米纳斯吉拉斯，伊利亚矿', en: 'Lavra da Ilha, Minas Gerais, Brazil' }, cause: { zh: '长成透明晶簇的玫瑰水晶，比块状的稀有得多；1970 年巴西发现伊利亚矿以前，一两毫米以上的晶体几乎没人见过', en: 'Rose quartz grown as clear crystal clusters, far rarer than the massive kind; before Lavra da Ilha in Brazil was found in 1970, crystals over a millimetre or two were almost unknown' } },
+      { id: 'pinkq', zh: '粉水晶', en: 'Pink quartz', hex: '#f8d0d4', hex2: '#f2bcc4', zone: 'core', vivid: 0.8, depth: .12, habit: 'small', glow: '#ffe8ec', glowK: 1.1, hidC: ['#f8ccd0', '#f6c8d4', '#f0d0e2', '#fce0dc'], hidA: .2, optics: { skin: 0, clear: .99, frost: .01, inner: .85, lus: 1.25, disp: 1.5, gem: .4 }, rarity: 'rare', where: { zh: '巴西；马达加斯加也出过', en: 'Brazil; also Madagascar' }, cause: { zh: '能长成透明晶体的粉色石英，很少见；颜色来自铝和磷取代硅后经辐射形成的色心，见光会慢慢褪色', en: 'Pink quartz that grows as clear crystals, and is rare; its colour centre comes from aluminium and phosphorus plus radiation, and it fades in light' } },
       { id: 'citrine', zh: '黄水晶', en: 'Citrine', hex: '#f0cc6a', depth: .6, rarity: 'rare', cause: { zh: '天然的黄水晶很少，多是淡黄；市面上的大多是紫水晶或烟晶加热出来的', en: 'Natural citrine is rare and usually pale; most on the market is heated amethyst or smoky quartz' } },
       { id: 'ametrine', zh: '紫黄晶', en: 'Ametrine', hex: '#b88ab0', sw: ['#a678d0', '#f0c458'], bands: ['#a070cc', '#a678d0', '#b086cc', '#f2d47a', '#f0c458'], rarity: 'rare', where: { zh: '玻利维亚阿纳伊矿，几乎是唯一的商业产地', en: 'Anahí Mine, Bolivia, almost the only commercial source' }, cause: { zh: '一颗晶体里一半紫一半黄：长的时候温度高的部分成了黄水晶，温度低的部分留成紫水晶', en: 'Half violet, half gold in one crystal: the parts that grew hotter turned citrine, the cooler parts stayed amethyst' } },
       { id: 'prasiolite', zh: '绿水晶', en: 'Prasiolite', hex: '#b8d8a0', depth: .6, rarity: 'mythic', cause: { zh: '紫水晶加热到一定温度会变绿；天然的绿水晶非常少', en: 'Amethyst heated to the right temperature turns green; natural prasiolite is very rare' } },
@@ -198,7 +215,7 @@ const MINERALS = {
     zh: '绿柱石', en: 'Beryl', formula: 'Be₃Al₂Si₆O₁₈', sys: { zh: '六方晶系', en: 'Hexagonal' }, mohs: '7.5–8',
     fact: { zh: '祖母绿、海蓝宝、摩根石都是绿柱石', en: 'Emerald, aquamarine and morganite are all beryl' },
     axial: .35, axR: [-1.35, 1.35, 0],
-    optics: { ior: 1.575, inner: 0.75, stri: .35, conch: .55, frost: .04, soft: .03, var: .1, clear: .96, terr: .12, step: 8, cleave: 0, lus: 1.1, disp: 1.8 },
+    optics: { skin: 0.35, ior: 1.575, inner: 0.75, stri: .35, conch: .55, frost: .04, soft: .03, var: .1, clear: .96, terr: .12, step: 8, cleave: 0, lus: 1.1, disp: 1.8 },
     clusters: {
       main: [
         () => [{ R: tilt(.45, .2, .26), t: add(C0, [.1, 0, 0]), s: 1.38, form: BERYL(1.35) }, { R: tilt(-.5, .25, -.48), t: add(C0, [-.92, -.6, .42]), s: .74, form: BERYL(1.15, .48) }],
@@ -212,13 +229,13 @@ const MINERALS = {
       { id: 'aqua', zh: '海蓝宝', en: 'Aquamarine', hex: '#94d6ee', glowK: 0.22, glow: '#dcf6ff', vivid: 0.7, depth: 0.5, rarity: 'common', optics: { clear: .98 }, cause: { zh: '蓝色来自铁', en: 'Blue comes from iron' } },
       { id: 'green', zh: '浅绿', en: 'Green beryl', hex: '#a8d8a0', rarity: 'common', cause: { zh: '浅浅的绿，比祖母绿淡', en: 'A light green, paler than emerald' } },
       { id: 'goshen', zh: '无色', en: 'Goshenite', hex: '#f5f7fb', rarity: 'common', cause: { zh: '纯的绿柱石是无色的；最早在美国马萨诸塞州的戈申发现', en: 'Pure beryl is colourless; first found at Goshen, Massachusetts' } },
-      { id: 'helio', zh: '金绿柱石', en: 'Heliodor', hex: '#ecdc6a', depth: .45, rarity: 'uncommon', cause: { zh: '黄色来自三价铁；名字在希腊语里是「太阳的礼物」', en: 'Yellow from ferric iron; the name is Greek for “gift from the sun”' } },
+      { id: 'helio', zh: '金绿柱石', en: 'Heliodor', hex: '#ecdc6a', depth: .45, optics: { skin: .6 }, rarity: 'uncommon', cause: { zh: '黄色来自三价铁；名字在希腊语里是「太阳的礼物」', en: 'Yellow from ferric iron; the name is Greek for “gift from the sun”' } },
       { id: 'golden', zh: '金黄', en: 'Golden beryl', hex: '#f2bf52', depth: .42, rarity: 'uncommon', cause: { zh: '黄到橙黄，也来自铁', en: 'Yellow to orangey yellow, also from iron' } },
       { id: 'morgan', zh: '摩根石', en: 'Morganite', hex: '#f4b8b0', habit: 'stub', rarity: 'uncommon', cause: { zh: '粉到桃色来自锰；以收藏家 J. P. 摩根命名', en: 'Pink to peach from manganese; named after the collector J. P. Morgan' } },
       { id: 'aquamorgan', zh: '粉身蓝顶', en: 'Pink with a blue cap', hex: '#f2bcb4', sw: ['#f4b8b0', '#86c0e2'], bands: ['#f4b4ac', '#f4b8b0', '#f4bab2', '#f2c0b8', '#f0c8c4', '#a8d0e6', '#86c0e2'], rarity: 'rare', where: { zh: '巴西米纳斯吉拉斯，上世纪六十年代', en: 'Minas Gerais, Brazil, in the 1960s' }, cause: { zh: '一根晶体身子是粉的摩根石，顶上戴一顶蓝的海蓝宝帽子；这样的双色绿柱石很少见', en: 'A pink morganite body under a blue aquamarine cap; bicoloured beryl like this is rare' } },
       { id: 'emerald', zh: '祖母绿', en: 'Emerald', hex: '#18a463', vivid: 0.65, depth: 0.85, rarity: 'uncommon', uv: '#a8404c', optics: { frost: .09, clear: .93 }, cause: { zh: '铬和钒带来绿色', en: 'Chromium and vanadium make it green' }, uvNote: { zh: '天然祖母绿在长波紫外灯下常有弱到中等的红光', en: 'Natural emeralds often show a weak to moderate red glow under long-wave UV' } },
       { id: 'deepaqua', zh: '深海蓝', en: 'Deep aquamarine', hex: '#4aa4dc', vivid: 0.6, depth: 0.85, rarity: 'rare', cause: { zh: '同样来自铁，颜色更浓，更少见', en: 'Also from iron, deeper and rarer' } },
-      { id: 'etched', zh: '溶蚀海蓝宝', en: 'Etched aquamarine', hex: '#22c3ba', glow: '#8ef5ea', glowK: 0.4, vivid: 0.9, depth: .72, etch: .85, etchT: 2, rarity: 'rare', optics: { clear: .97, stri: .8 }, where: { zh: '巴基斯坦开伯尔-普赫图赫瓦、中国新疆都有记录；乌克兰沃伦的绿柱石也以大蚀坑出名', en: 'Recorded from Khyber Pakhtunkhwa, Pakistan, and Xinjiang, China; beryl from Volyn, Ukraine is known for its large etch pits' }, cause: { zh: '晶体长好以后又被后来的流体溶蚀：底面上是六边形的蚀坑，柱面上是顺着长轴压扁的六边形', en: 'Dissolved by later fluids after it grew: hexagonal pits on the basal face, hexagons squeezed along the length on the prism faces' } },
+      { id: 'etched', zh: '溶蚀海蓝宝', en: 'Etched aquamarine', hex: '#22c3ba', glow: '#8ef5ea', glowK: 0.4, vivid: 0.9, depth: .72, etch: .85, etchT: 2, rarity: 'rare', optics: { skin: 0, clear: .97, stri: .8 }, where: { zh: '巴基斯坦开伯尔-普赫图赫瓦、中国新疆都有记录；乌克兰沃伦的绿柱石也以大蚀坑出名', en: 'Recorded from Khyber Pakhtunkhwa, Pakistan, and Xinjiang, China; beryl from Volyn, Ukraine is known for its large etch pits' }, cause: { zh: '晶体长好以后又被后来的流体溶蚀：底面上是六边形的蚀坑，柱面上是顺着长轴压扁的六边形', en: 'Dissolved by later fluids after it grew: hexagonal pits on the basal face, hexagons squeezed along the length on the prism faces' } },
       { id: 'maxixe', zh: '深蓝', en: 'Maxixe blue', hex: '#2f4fb0', rarity: 'rare', cause: { zh: '很深的蓝；见光或受热会慢慢褪色', en: 'A very deep blue that slowly fades in light or heat' } },
       { id: 'red', zh: '红色绿柱石', en: 'Red beryl', hex: '#c8304f', habit: 'stub', rarity: 'mythic', where: { zh: '美国犹他州 · 瓦瓦山', en: 'Wah Wah Mountains, Utah' }, cause: { zh: '锰带来树莓一样的红；几乎只在瓦瓦山找到，晶体很小', en: 'Manganese gives a raspberry red; found almost only in the Wah Wah Mountains, in small crystals' } },
     ],
@@ -227,7 +244,7 @@ const MINERALS = {
     zh: '磷灰石', en: 'Apatite', formula: 'Ca₅(PO₄)₃(F,Cl,OH)', sys: { zh: '六方晶系', en: 'Hexagonal' }, mohs: 5,
     fact: { zh: '霓虹蓝绿的磷灰石常被拿来和帕拉伊巴碧玺比', en: 'Neon blue-green apatite is often compared with Paraíba tourmaline' },
     axial: .35, axR: [-1.15, 1.4, 0],
-    optics: { ior: 1.635, inner: 0.75, conch: .6, frost: .06, soft: .03, var: .18, clear: .94, terr: .12, step: 7, cleave: 0, lus: 1.2, disp: 1.7 },
+    optics: { skin: 0.2, res: .2, ior: 1.635, inner: 0.75, conch: .6, frost: .06, soft: .03, var: .18, clear: .94, terr: .12, step: 7, cleave: 0, lus: 1.2, disp: 1.7 },
     clusters: {
       main: [
         () => [{ R: tilt(.4, .2, .3), t: add(C0, [.08, .02, 0]), s: 1.35, form: APAT(1.15, .48) }, { R: tilt(-.6, .25, -.55), t: add(C0, [-.95, -.58, .42]), s: .7, form: APAT(1.0, .46) }],
@@ -250,7 +267,7 @@ const MINERALS = {
     zh: '黄玉', en: 'Topaz', formula: 'Al₂SiO₄(F,OH)₂', sys: { zh: '斜方晶系', en: 'Orthorhombic' }, mohs: 8,
     fact: { zh: '市面上的蓝黄玉几乎都是无色的经过辐照再加热', en: 'Almost all blue topaz sold is colourless topaz, irradiated and heated' },
     axial: .35, axR: [-1.1, 1.46, 0],
-    optics: { ior: 1.62, inner: 0.75, stri: .5, frost: .03, soft: .03, var: .1, clear: .97, terr: .15, step: 7, cleave: 0, lus: 1.2, disp: 1.8 },
+    optics: { skin: 0.3, ior: 1.62, inner: 0.75, stri: .5, frost: .03, soft: .03, var: .1, clear: .97, terr: .15, step: 7, cleave: 0, lus: 1.2, disp: 1.8 },
     clusters: {
       main: [
         () => [{ R: tilt(.5, .2, .3), t: add(C0, [.06, .02, 0]), s: 1.3, form: TOPAZ(1.1) }, { R: tilt(-.7, .25, -.55), t: add(C0, [-.98, -.6, .42]), s: .62, form: TOPAZ(.9) }],
@@ -273,7 +290,7 @@ const MINERALS = {
   chrysoberyl: {
     zh: '金绿宝石', en: 'Chrysoberyl', formula: 'BeAl₂O₄', sys: { zh: '斜方晶系', en: 'Orthorhombic' }, mohs: 8.5,
     fact: { zh: '亚历山大变石日光下是绿，白炽灯下变红', en: 'Alexandrite is green in daylight and red under incandescent light' },
-    optics: { ior: 1.75, inner: 0.75, frost: .04, soft: .03, var: .15, clear: .95, terr: .2, step: 6, cleave: 0, lus: 1.5, disp: 1.9 },
+    optics: { skin: 0.2, ior: 1.75, inner: 0.75, frost: .04, soft: .03, var: .15, clear: .95, terr: .2, step: 6, cleave: 0, lus: 1.5, disp: 1.9 },
     clusters: {
       main: [
         () => { const R = tilt(.3, .55, .18); return [0, 1, 2].map(k => ({ R: mul(R, rotY(k * Math.PI / 3)), t: C0, s: 1.35, form: CHRY() })); },   // 三连晶：三块板转着 60° 长在一起，看起来像六边形，边上有凹口
@@ -294,7 +311,7 @@ const MINERALS = {
   zoisite: {
     zh: '坦桑石', en: 'Tanzanite', formula: 'Ca₂Al₃(SiO₄)(Si₂O₇)O(OH)', sys: { zh: '斜方晶系', en: 'Orthorhombic' }, mohs: '6–7',
     fact: { zh: '转着看，同一颗会在蓝和紫之间换', en: 'Turn it and the same crystal shifts between blue and violet' },
-    optics: { ior: 1.69, inner: 0.75, frost: .03, soft: .03, var: .1, clear: .97, terr: .22, step: 12, cleave: 0, lus: 1.2, disp: 1.4, stri: .9, conch: .45 },
+    optics: { skin: 0.15, ior: 1.69, inner: 0.75, frost: .03, soft: .03, var: .1, clear: .97, terr: .22, step: 12, cleave: 0, lus: 1.2, disp: 1.4, stri: .9, conch: .45 },
     clusters: {
       main: [
         () => [{ R: tilt(.45, .2, .3), t: add(C0, [.06, .02, 0]), s: 1.32, form: ZOI(1.1, .44, 1) }, { R: tilt(-.7, .25, -.55), t: add(C0, [-.92, -.6, .4]), s: .62, form: ZOI(.9, .4) }],
@@ -315,7 +332,7 @@ const MINERALS = {
   peridot: {
     zh: '橄榄石', en: 'Peridot', formula: '(Mg,Fe)₂SiO₄', sys: { zh: '斜方晶系', en: 'Orthorhombic' }, mohs: '6.5–7',
     fact: { zh: '绿色来自它自己成分里的铁；有的橄榄石来自陨石', en: 'Its green comes from the iron in its own formula; some peridot fell from space' },
-    optics: { ior: 1.67, inner: 0.75, frost: .04, soft: .03, var: .1, clear: .96, terr: .15, step: 8, cleave: 0, lus: 1.2, disp: 1.6 },
+    optics: { skin: 0.35, ior: 1.67, inner: 0.75, frost: .04, soft: .03, var: .1, clear: .96, terr: .15, step: 8, cleave: 0, lus: 1.2, disp: 1.6 },
     clusters: {
       main: [
         () => [{ R: tilt(.5, .35, .3), t: C0, s: 1.4, form: PERI() }, { R: tilt(-.8, .3, -.4), t: add(C0, [-.92, -.6, .4]), s: .6, form: PERI(.7) }],
@@ -335,7 +352,7 @@ const MINERALS = {
   cordierite: {
     zh: '堇青石', en: 'Cordierite', formula: '(Mg,Fe)₂Al₄Si₅O₁₈', sys: { zh: '斜方晶系', en: 'Orthorhombic' }, mohs: '7–7.5',
     fact: { zh: '传说维京航海者用它的薄片在阴天找太阳', en: 'Legend says Viking navigators used thin slices of it to find the sun on cloudy days' },
-    optics: { ior: 1.545, inner: 0.75, frost: .04, soft: .03, var: .1, clear: .96, terr: .15, step: 8, cleave: 0, lus: 1.1, disp: 1.0 },
+    optics: { skin: 0.25, res: .15, ior: 1.545, inner: 0.75, frost: .04, soft: .03, var: .1, clear: .96, terr: .15, step: 8, cleave: 0, lus: 1.1, disp: 1.0 },
     clusters: {
       main: [
         () => [{ R: tilt(.42, .2, .16), t: C0, s: 1.4, form: CORD(.8, .58) }, { R: tilt(-.7, .42, -.4), t: add(C0, [-.95, -.62, .45]), s: .58, form: CORD(.5, .58) }],
@@ -355,7 +372,7 @@ const MINERALS = {
     zh: '锆石', en: 'Zircon', formula: 'ZrSiO₄', sys: { zh: '四方晶系', en: 'Tetragonal' }, mohs: 7.5,
     fact: { zh: '色散 0.039，火彩接近钻石', en: 'Dispersion 0.039, close to diamond' },
     axial: .3, axR: [-1.26, 1.26, 0],
-    optics: { ior: 1.95, inner: 0.75, frost: .03, soft: .03, var: .15, clear: .96, terr: .12, step: 6, cleave: 0, lus: 1.85, disp: 3.4 },
+    optics: { skin: 0.2, ada: .75, res: .15, ior: 1.95, inner: 0.75, frost: .03, soft: .03, var: .15, clear: .96, terr: .12, step: 6, cleave: 0, lus: 1.85, disp: 3.4 },
     clusters: {
       main: [
         () => [{ R: tilt(.45, .25, .32), t: add(C0, [.06, .02, 0]), s: 1.35, form: ZIRC(.75) }, { R: tilt(-.7, .3, -.6), t: add(C0, [-.95, -.6, .42]), s: .62, form: ZIRC(.6) }],
@@ -376,7 +393,7 @@ const MINERALS = {
   wulfenite: {
     zh: '钼铅矿', en: 'Wulfenite', formula: 'PbMoO₄', sys: { zh: '四方晶系', en: 'Tetragonal' }, mohs: 3,
     fact: { zh: '钼铅矿是亚利桑那州的州矿物', en: 'Wulfenite is Arizona’s state mineral' },
-    optics: { ior: 2.3, inner: 0.55, frost: .05, soft: .03, var: .12, clear: .92, terr: .22, step: 6, cleave: 0, lus: 1.9, disp: 2.4 },
+    optics: { ada: .5, res: .5, ior: 2.3, inner: 0.55, frost: .05, soft: .03, var: .12, clear: .92, terr: .22, step: 6, cleave: 0, lus: 1.9, disp: 2.4 },
     clusters: {
       main: [
         () => [{ R: tilt(.3, .55, .2), t: add(C0, [.12, .05, 0]), s: 1.2, form: WULF() }, { R: tilt(-.9, .9, -.5), t: add(C0, [-.85, -.35, .35]), s: .78, form: WULF(.85, .15) }, { R: tilt(1.3, 1.25, .6), t: add(C0, [.8, -.62, -.1]), s: .6, form: WULF(.85, .15) }],
@@ -397,7 +414,7 @@ const MINERALS = {
   apophyllite: {
     zh: '鱼眼石', en: 'Apophyllite', formula: 'KCa₄Si₈O₂₀(F,OH)·8H₂O', sys: { zh: '四方晶系', en: 'Tetragonal' }, mohs: '4.5–5',
     fact: { zh: '底面一刮就分层，那一面泛着珍珠一样的光，所以叫鱼眼石', en: 'It splits easily across its base, which shines like pearl; hence “fish-eye stone”' },
-    optics: { ior: 1.537, inner: 0.75, stri: .75, frost: .04, soft: .03, var: .1, clear: .96, terr: .28, step: 10, cleave: 0, lus: 1.2, disp: 1.0 },
+    optics: { skin: 0.1, pearl: 1, ior: 1.537, inner: 0.75, stri: .75, frost: .04, soft: .03, var: .1, clear: .96, terr: .28, step: 10, cleave: 0, lus: 1.2, disp: 1.0 },
     clusters: {
       main: [
         () => [{ R: tilt(.4, .2, .25), t: add(C0, [.06, .02, 0]), s: 1.32, form: APO(1.05) }, { R: tilt(-.7, .25, -.5), t: add(C0, [-.92, -.6, .4]), s: .66, form: APO(.9) }, { R: tilt(1.0, .3, .6), t: add(C0, [.88, -.64, -.3]), s: .52, form: APO(.8) }],
@@ -418,7 +435,7 @@ const MINERALS = {
   tugtupite: {
     zh: '硅铍铝钠石', en: 'Tugtupite', formula: 'Na₄BeAlSi₄O₁₂Cl', sys: { zh: '四方晶系', en: 'Tetragonal' }, mohs: '4–6.5',
     fact: { zh: '放在阳光下颜色会变深，放进暗处又慢慢褪回去', en: 'Sunlight deepens its colour; in the dark it slowly fades back' },
-    optics: { ior: 1.5, inner: 0.4, frost: .5, soft: .04, var: .1, clear: .55, terr: 0, step: 6, cleave: 0, lus: .9, disp: 1.0 },
+    optics: { res: .45, ior: 1.5, inner: 0.4, frost: .5, soft: .04, var: .1, clear: .55, terr: 0, step: 6, cleave: 0, lus: .9, disp: 1.0 },
     clusters: {
       main: [() => [{ R: tilt(.35, .3, .1), t: C0, s: 1.5, form: RQB }], () => [{ R: tilt(-.5, .5, .3), t: C0, s: 1.4, form: RQB }, { R: tilt(.9, .2, -.6), t: add(C0, [.92, -.6, .3]), s: .55, form: RQB }]],
       xl: [() => [{ R: tilt(.3, .3, .2), t: add(C0, [0, -.1, 0]), s: .8, form: ZIRC(.7, .5) }, { R: tilt(-.6, .4, .7), t: add(C0, [-.86, -.42, .2]), s: .6, form: ZIRC(.6, .5) }, { R: tilt(.9, .2, -.4), t: add(C0, [.84, -.5, .1]), s: .62, form: ZIRC(.65, .5) }, { R: tilt(-.2, .8, .3), t: add(C0, [-.3, -.78, .62]), s: .46, form: ZIRC(.6, .5) }, { R: tilt(1.4, .3, .9), t: add(C0, [.42, -.86, -.55]), s: .42, form: ZIRC(.6, .5) }]],
@@ -435,7 +452,7 @@ const MINERALS = {
     zh: '锂辉石', en: 'Spodumene', formula: 'LiAlSi₂O₆', sys: { zh: '单斜晶系', en: 'Monoclinic' }, mohs: '6.5–7',
     fact: { zh: '紫锂辉在强光下颜色会慢慢褪', en: 'Kunzite slowly fades in strong light' },
     axial: .4, axR: [-1.25, 1.4, 0],
-    optics: { ior: 1.67, inner: 0.75, stri: .9, conch: .3, etch: .85, etchT: 1, frost: .05, soft: .03, var: .12, clear: .95, terr: .3, step: 9, cleave: 0, lus: 1.15, disp: 1.7 },
+    optics: { skin: 0.2, ior: 1.67, inner: 0.75, stri: .9, conch: .3, etch: .85, etchT: 1, frost: .05, soft: .03, var: .12, clear: .95, terr: .3, step: 9, cleave: 0, lus: 1.15, disp: 1.7 },
     clusters: {
       main: [
         () => [{ R: tilt(.5, .2, .3), t: add(C0, [.08, .03, 0]), s: 1.32, form: SPOD(1.25) }, { R: tilt(-.6, .3, -.55), t: add(C0, [-.95, -.58, .42]), s: .66, form: SPOD(1.0, .24, .46) }],
@@ -456,7 +473,7 @@ const MINERALS = {
   titanite: {
     zh: '榍石', en: 'Titanite', formula: 'CaTiSiO₅', sys: { zh: '单斜晶系', en: 'Monoclinic' }, mohs: '5–5.5',
     fact: { zh: '色散 0.051，比钻石还高', en: 'Dispersion 0.051, higher than diamond' },
-    optics: { ior: 1.95, inner: 0.75, frost: .04, soft: .03, var: .2, clear: .94, terr: .15, step: 7, cleave: 0, lus: 1.8, disp: 4.0 },
+    optics: { skin: 0.15, ada: .65, res: .3, ior: 1.95, inner: 0.75, frost: .04, soft: .03, var: .2, clear: .94, terr: .15, step: 7, cleave: 0, lus: 1.8, disp: 4.0 },
     clusters: {
       main: [
         () => [{ R: tilt(.4, .5, .25), t: C0, s: 1.4, form: SPHN() }, { R: tilt(-.8, .7, -.4), t: add(C0, [-.95, -.6, .45]), s: .62, form: SPHN() }],
@@ -496,7 +513,7 @@ const MINERALS = {
   euclase: {
     zh: '蓝柱石', en: 'Euclase', formula: 'BeAlSiO₄(OH)', sys: { zh: '单斜晶系', en: 'Monoclinic' }, mohs: 7.5,
     fact: { zh: '名字来自希腊语「容易裂开」：它有一个方向的解理非常完全', en: 'Its name is Greek for “easily broken”: it has one perfect cleavage' },
-    optics: { ior: 1.66, inner: 0.75, frost: .03, soft: .03, var: .1, clear: .96, terr: .15, step: 8, cleave: 0, lus: 1.25, disp: 1.2 },
+    optics: { skin: 0.25, ior: 1.66, inner: 0.75, frost: .03, soft: .03, var: .1, clear: .96, terr: .15, step: 8, cleave: 0, lus: 1.25, disp: 1.2 },
     clusters: {
       main: [
         () => [{ R: tilt(.5, .5, .3), t: C0, s: 1.3, form: EUC() }, { R: tilt(-.6, .45, -.35), t: add(C0, [-.92, -.62, .45]), s: .62, form: EUC(1.05, .36) }],

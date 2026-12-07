@@ -13,6 +13,11 @@ const D30 = Math.PI / 6;
 // 碧玺：圆鼓鼓的三角形柱（三条边各是两个微微外凸的面，三个角被小柱面削掉），顶上是很缓的三面锥，被一个小三角平顶切掉尖；底下是断口
 function TOUR(L = 1.25, w = .44) { const el = .72, top = L + .48, d = top * Math.sin(el);
   return [...RING(3, w, 0, D30 - .15), ...RING(3, w, 0, D30 + .15), ...RING(3, w * 1.5, 0, Math.PI / 2), ...RING(3, d, el, Math.PI / 2), ...CAP(L + .4), ...CAP(L, -1).map(FR)]; }
+// 碧玺的尖顶：三个陡一点的锥面（o）和三个缓一点的锥面（r）隔着长，r 把 o 的尖切成三个小面。是碧玺最常见的顶
+function TOUR2(L = 1.5, w = .33, el = .62, el2 = 1.0) { const top = L + .1 + w * 1.25 / Math.tan(el), top2 = top - .24 * w;
+  return [...RING(3, w, 0, D30 - .15), ...RING(3, w, 0, D30 + .15), ...RING(3, w * 1.5, 0, Math.PI / 2), ...RING(3, top * Math.sin(el), el, Math.PI / 2), ...RING(3, top2 * Math.sin(el2), el2, Math.PI / 2 + Math.PI / 3), ...CAP(L, -1).map(FR)]; }
+// 碧玺的平顶：顶上就是一个平的端面（单面），西瓜碧玺从这里看得到一圈圈的颜色：粉心、白线、绿皮
+function TOURF(L = 1.2, w = .44) { return [...RING(3, w, 0, D30 - .15), ...RING(3, w, 0, D30 + .15), ...RING(3, w * 1.5, 0, Math.PI / 2), ...RING(3, w * 1.5 * Math.cos(.5) + L * Math.sin(.5) - .035, .5, Math.PI / 2), ...CAP(L), ...CAP(L, -1).map(FR)]; }
 // 刚玉：蓝宝石常是两头尖的桶（很陡的六方双锥，两头被平面切掉）；红宝石常是扁平的六方板，上下各三个菱面体小面
 function BARREL(L = 1.3, w = .6, el = .2) { return [...RING(6, w, el, 0), ...RING(6, w, -el, 0, 1), ...CAP(L), ...CAP(L, -1)].map((p, i) => i >= 6 && i < 12 ? [p[0], -Math.abs(p[1]), p[2], p[3]] : p); }
 function RUBYTAB(w = .9, t = .3) { const el = 1.0, d = (t + .04) * Math.sin(el) + w * .92 * Math.cos(el); return [...RING(6, w, 0, D30), ...CAP(t), ...CAP(t, -1), ...RING(3, d, el, 0), ...RING(3, d, -el, Math.PI / 3)]; }
@@ -58,7 +63,7 @@ const GAR_D = habit(.84, 0, .62), GAR_T = habit(.76, 0, .62);
 // 金刚石：八面体，六个顶角被小立方体面削掉
 const DIA_O = habit(1.0, .62, 0);
 // 石英：六方柱，顶上两组菱面体（大的 r、小的 z 交替），底下是断口；也可以两头尖
-function QTZ(L = 1.1, w = .42, dt = false) { const el = .667, d = w * Math.cos(el) + L * Math.sin(el); const base = [...RING(6, w, 0, 0), ...RING(3, d, el, 0), ...RING(3, d + .05, el, Math.PI / 3), ...(dt ? [...RING(3, d, -el, Math.PI / 3), ...RING(3, d + .05, -el, 0)] : CAP(L * .95, -1).map(FR))];
+function QTZ(L = 1.1, w = .42, dt = false, zx = .05) { const el = .667, d = w * Math.cos(el) + L * Math.sin(el); const base = [...RING(6, w, 0, 0), ...RING(3, d, el, 0), ...RING(3, d + zx, el, Math.PI / 3), ...(dt ? [...RING(3, d, -el, Math.PI / 3), ...RING(3, d + .05, -el, 0)] : CAP(L * .95, -1).map(FR))];
   if (dt) return base;
   // s 面：一组三个很小的面，削掉柱面和菱面体相接的角（只在交替的三个角上）
   const es = .36, Rc = w / Math.cos(Math.PI / 6), S = [];

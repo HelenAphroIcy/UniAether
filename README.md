@@ -9,7 +9,7 @@
 
 Each crystal is built from real crystal faces, and every pixel follows light through the stone: refraction, colour that deepens with thickness, growth zones, pleochroism, dispersion, fluorescence under UV, and the coloured light it casts on the paper. There is no generative content: the crystals' looks and motion are all computed in code.
 
-It comes with 26 minerals and 228 colours, each checked against its sources. It grew out of *Ore Projection*, the aesthetic system Helen AphroIcy made for her original character Fufu, the mineral game [ISARO](https://isaro.aphrogenes.com) and the Crystal Atlas.
+It comes with 26 minerals and 231 colours, each checked against its sources. It grew out of *Ore Projection*, the aesthetic system Helen AphroIcy made for her original character Fufu, the mineral game [ISARO](https://isaro.aphrogenes.com) and the Crystal Atlas.
 
 ## Try it
 
@@ -57,6 +57,9 @@ The options you will use most:
 | `crystal` | your own crystal, see below; replaces `mineral` | — |
 | `transparent` | transparent background, for compositing | `false` |
 | `interactive` | turn with mouse or finger | `true` |
+| `tumble` | up and down turns it right over, with no limit (sideways always turns it round) | `false` |
+| `pinch` | two fingers bring it nearer, 1 to 2.4 times | `false` |
+| `yaw`, `pitch` | the pose it starts in, in radians | `0` |
 | `autoplay` | animate by itself; `false` means you call `render()` | `true` |
 | `quality` | render scale (1 = 880 × 1040); leave empty to let it adapt | auto |
 | `sound` | the faint chime when a crystal finishes growing | `false` |
@@ -66,6 +69,9 @@ The instance has these methods:
 - `set(options)`
 - `turn(yaw, pitch)`
 - `spin(speed)`
+- `zoom(z)`: nearer, 1 to 2.4 (1 is its own size)
+- `gravity([x, y, z])`: which way is down, in the scene (default `[0, -1, 0]`); the bubble in the enhydro quartz rises the other way
+- `play()`, `pause()`
 - `grow()`: replays the growth
 - `pose({ yaw, pitch, t })`: freezes a frame
 - `render()`
