@@ -226,7 +226,7 @@ const MINERALS = {
       ],
     },
     colors: [
-      { id: 'aqua', zh: '海蓝宝', en: 'Aquamarine', hex: '#94d6ee', glowK: 0.22, glow: '#dcf6ff', vivid: 0.7, depth: 0.5, rarity: 'common', optics: { clear: .98 }, cause: { zh: '蓝色来自铁', en: 'Blue comes from iron' } },
+      { id: 'aqua', zh: '海蓝宝', en: 'Aquamarine', hex: '#9fd9d8', glowK: 0.22, glow: '#e0faf6', vivid: 0.5, depth: 0.4, rarity: 'common', optics: { clear: .98 }, cause: { zh: '蓝色来自铁', en: 'Blue comes from iron' } },
       { id: 'green', zh: '浅绿', en: 'Green beryl', hex: '#a8d8a0', rarity: 'common', cause: { zh: '浅浅的绿，比祖母绿淡', en: 'A light green, paler than emerald' } },
       { id: 'goshen', zh: '无色', en: 'Goshenite', hex: '#f5f7fb', rarity: 'common', cause: { zh: '纯的绿柱石是无色的；最早在美国马萨诸塞州的戈申发现', en: 'Pure beryl is colourless; first found at Goshen, Massachusetts' } },
       { id: 'helio', zh: '金绿柱石', en: 'Heliodor', hex: '#ecdc6a', depth: .45, optics: { skin: .6 }, rarity: 'uncommon', cause: { zh: '黄色来自三价铁；名字在希腊语里是「太阳的礼物」', en: 'Yellow from ferric iron; the name is Greek for “gift from the sun”' } },
