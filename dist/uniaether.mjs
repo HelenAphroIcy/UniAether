@@ -1486,7 +1486,7 @@ void main(){
 // 生长的顺序：线 → 颜色从心里往外长（大的两颗先，小的三颗晚一点）→ 玻璃定下来 → 星闪。大小不变，变的是长到哪了
 const GROW = [[.12, .68], [.12, .68], [.36, .76], [.42, .8], [.48, .84]], sm01 = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 const stageOf = gt => ({ line: sm01(gt / .2), g: GROW.map(([a, b]) => sm01((gt - a) / (b - a))), set: sm01((gt - .7) / .26), proj: sm01((gt - .22) / .6) });
-const ZMAX = 2.4, SCENE_W = 880, SCENE_H = 1040, CARD = [104, 132, 560, 560];   // CARD：方形取景，矿晶集的卡片就是从这里裁的
+const ZMAX = 2.4, SCENE_W = 880, SCENE_H = 1040, CARD = [104, 132, 560, 560];   // CARD：方形取景，石光集的卡片就是从这里裁的
 const I3 = [1, 0, 0, 0, 1, 0, 0, 0, 1];
 
 function mount(stage, opts = {}) {
@@ -1661,7 +1661,7 @@ function mount(stage, opts = {}) {
 // UniAether · api.js — the public side: create(), <uni-aether>, sprite sheets for game engines, live textures, custom crystals.
 
 const VERSION = '0.1.0';
-// 品相：D 矿料 → S 博物馆级。雾、通透、星闪、污渍、幻影（和 ISARO、矿晶集同一套）
+// 品相：D 矿料 → S 博物馆级。雾、通透、星闪、污渍、幻影（和 ISARO、石光集同一套）
 const GRADES = { D: { frost: .62, clear: .45, glint: 0, stain: 1, ph: 0 }, C: { frost: .4, clear: .65, glint: .35, stain: .5, ph: 0 }, B: { frost: .18, clear: .84, glint: .85, stain: .12, ph: 0 }, A: { frost: .08, clear: .9, glint: 1.1, stain: 0, ph: .55 }, S: { frost: .04, clear: .96, glint: 1.6, stain: 0, ph: 1 } };
 const LIGHTS = ['day', 'uv', 'lamp'], BACKGROUNDS = ['paper'];
 const clamp01 = x => Math.max(0, Math.min(1, x));
@@ -1752,7 +1752,7 @@ function create(el, options = {}) {
     grow() { view.regrow(); return api; },
     render(t) { view.renderFrame(t); return api; },
     play() { view.on = true; view.redraw(); return api; }, pause() { view.on = false; return api; },
-    // 截图：crop 'frame' 是整个画面（880×1040 的比例），'square' 是石头那一块（矿晶集卡片的取景）
+    // 截图：crop 'frame' 是整个画面（880×1040 的比例），'square' 是石头那一块（石光集卡片的取景）
     snapshot({ crop = 'frame', size, type = 'image/png', quality = .92, canvas = false } = {}) {
       if (o.autoplay === false) view.renderFrame();
       const k = cv.width / SCENE_W, r = crop === 'square' ? CARD : [0, 0, SCENE_W, SCENE_H], w = size || Math.round(r[2] * k), h = Math.round(w * r[3] / r[2]);

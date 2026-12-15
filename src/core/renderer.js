@@ -6,7 +6,7 @@
 // 生长的顺序：线 → 颜色从心里往外长（大的两颗先，小的三颗晚一点）→ 玻璃定下来 → 星闪。大小不变，变的是长到哪了
 const GROW = [[.12, .68], [.12, .68], [.36, .76], [.42, .8], [.48, .84]], sm01 = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 const stageOf = gt => ({ line: sm01(gt / .2), g: GROW.map(([a, b]) => sm01((gt - a) / (b - a))), set: sm01((gt - .7) / .26), proj: sm01((gt - .22) / .6) });
-const ZMAX = 2.4, SCENE_W = 880, SCENE_H = 1040, CARD = [104, 132, 560, 560];   // CARD：方形取景，矿晶集的卡片就是从这里裁的
+const ZMAX = 2.4, SCENE_W = 880, SCENE_H = 1040, CARD = [104, 132, 560, 560];   // CARD：方形取景，石光集的卡片就是从这里裁的
 const I3 = [1, 0, 0, 0, 1, 0, 0, 0, 1];
 
 function mount(stage, opts = {}) {
